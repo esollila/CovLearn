@@ -30,7 +30,7 @@ alg.gam, alg.sig                          # signal powers on the support, noise 
 X_hat = alg.estimate_sources(A, Y, supp=alg.supp)   # source estimates (posterior means)
 ```
 
-Option `constrained=True` (default) computes the constrained ML signal powers of Bresler (1988) when the unconstrained estimates on the support are negative. Option `constrained=False` sets them to zero instead, as in Algorithm 1 of [1].
+Option `constrained=True` (default) computes the constrained ML signal powers of Bresler (1988) when the unconstrained estimates on the support are negative. Option `constrained=False` sets them to zero instead. It is recommended to use `constrained=True` as they are guaranteed to be non-negative and the resulting Sigma is guaranteed to be positive definite. 
 
 The original functional interface is still available:
 
@@ -43,16 +43,18 @@ Run the demo from the repository root with `python simulation_demo.py`. It needs
 
 ## MATLAB version
 
-The MATLAB version (`CLOMP.m`, `simulation_demo.m`) is no longer maintained and has been removed from the repository. It remains available in the commit history.
+The MATLAB version (`CLOMP.m`, `simulation_demo.m`) is no longer maintained and has been removed from the repository. It remains available in the commit history. However, this code was not implemented very robustly (see implementation notes) so I do not receommend to use it. 
+
 
 ## Implementation notes
 
 The Python implementation forms and inverts no M x M matrix inside the greedy loop:
 
-- **Sweep:** the statistics a_n^H Σ^{-1} a_n and a_n^H Σ^{-1} S Σ^{-1} a_n come from Woodbury's identity on the current support.
-- **ML step:** the ML noise and signal powers on the support use only k x k matrices.
+- **Sweep:** the statistics $\mathbf{a}_n^H \boldsymbol{\Sigma}^{-1} \mathbf{a}_n$ and $\mathbf{a}_n^H \boldsymbol{\Sigma}^{-1} \mathbf{S} \boldsymbol{\Sigma}^{-1} \mathbf{a}_n$ come from Woodbury's identity on the current support.
+- **ML step:** the ML noise and signal powers on the support use only $k \times k$
+ matrices.
 
-One iteration costs O((r + k) k N), where r = rank of the sample covariance matrix. The original code costs O(M^2 N + M^3) per iteration. The result is identical to the original code to machine precision. It runs about 2.5–5x faster for M = 50–100, N = 300 and K = 30.
+One iteration costs $O((r + k) k N)$, where $r =$ rank of the sample covariance matrix. The original code costs $O(M^2 N + M^3)$ per iteration. The result is identical to the original code to machine precision. 
 
 ## How to cite
 
