@@ -28,8 +28,10 @@ class CLOMP(CLobject):
              gamma_S = diag( A_S^+ (SCM - sigma^2 I) A_S^{+H} ),
          and, if some gamma_S are negative, the constrained ML estimates of
          Bresler (1988) [constrained=True, default] or gamma_S <- max(gamma_S, 0)
-         [constrained=False, as in Algorithm 1 of the paper].
-      4) Sigma <- A_S diag(gamma_S) A_S^H + sigma^2 I.
+         [constrained=False]. It is recommended to use the constrained ML estimates, 
+         as they are guaranteed to be non-negative and the resulting Sigma is guaranteed 
+         to be positive definite.
+       4) Sigma <- A_S diag(gamma_S) A_S^H + sigma^2 I.
 
     The returned noise power is the subspace (ML) estimate on the selected support,
     so it does not suffer from the downward bias of the joint ML estimate over the
